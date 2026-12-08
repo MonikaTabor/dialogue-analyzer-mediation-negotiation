@@ -9,7 +9,7 @@ An analytical specification and validation concept focused on mediation, negotia
 ### Where this fits
 - **General orchestrator layer (planned):** Core flow for ingesting utterances, enforcing output contracts, and validating results across domains.
 - **This adaptation (mediation & negotiation):** Focuses on tension and polarization between sides, neutrality/paraphrasing checks, turn/airtime balance, and concrete closure (who, what, by when) rather than vague agreement.
-- **Future adaptations (e.g., `District.org` or other contexts):** Separate domain/use-case layers built on top of the same structural and validation logic, keeping client customizations and third-party IP strictly separated.
+- **Future adaptations or other contexts):** Separate domain/use-case layers built on top of the same structural and validation logic, keeping client customizations and third-party IP strictly separated.
 
 ### What it evaluates in practice
 - **Interaction & stance dynamics:** Turn balance, conversational friction/triggers, and alignment vs. divergence between sides.
