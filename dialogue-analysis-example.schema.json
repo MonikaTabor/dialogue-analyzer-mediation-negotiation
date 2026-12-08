@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/dialogue-analysis-example.schema.json",
+  "title": "Dialogue Experience & Mediation Analysis Output (Draft)",
+  "description": "Structured output contract for analyzing dialogue dynamics, neutrality/paraphrasing risk, and concrete closure on synthetic or anonymized transcripts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "draft_version",
+    "session_id",
+    "analysis_mode",
+    "metrics",
+    "flags",
+    "recommendations"
+  ],
+  "properties": {
+    "draft_version": {
+      "type": "string",
+      "const": "draft0structure"
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "analysis_mode": {
+      "type": "string",
+      "enum": [
+        "ex_post_review",
+        "live_assist_draft"
+      ]
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "airtime_share_by_role",
+        "consistency_score",
+        "tension_level",
+        "smart_closure_status"
+      ],
+      "properties": {
+        "airtime_share_by_role": {
+          "type": "object",
+          "description": "Approximate share of speaking time or turns per role (0.0 to 1.0).",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        "consistency_score": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Alignment with neutral, grounded, non-leading facilitation criteria (0.0 = low, 1.0 = high)."
+        },
+        "tension_level": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Estimated conversational friction/escalation signal (0.0 = low, 1.0 = high)."
+        },
+        "smart_closure_status": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "PARTIAL",
+            "MISSING_SPECIFICS",
+            "NOT_APPLICABLE"
+          ]
+        }
+      }
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "severity",
+          "detail"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "NEUTRALITY_RISK",
+              "LEADING_QUESTION",
+              "AIRTIME_IMBALANCE",
+              "UNVERIFIED_INTERPRETATION",
+              "VAGUE_CLOSURE"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "INFO",
+              "WARN",
+              "ALERT"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target_role",
+          "action_type",
+          "suggested_prompt_or_step"
+        ],
+        "properties": {
+          "target_role": {
+            "type": "string",
+            "enum": [
+              "MEDIATOR_OR_FACILITATOR",
+              "SIDE_A",
+              "SIDE_B",
+              "ALL_PARTICIPANTS"
+            ]
+          },
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "PARAPHRASE_CHECK",
+              "REFRAME_TO_NEEDS",
+              "BALANCE_FLOOR",
+              "CLARIFY_COMMITMENTS"
+            ]
+          },
+          "suggested_prompt_or_step": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "draft_version": "draft0structure",
+  "data_type": "synthetic_examples_only",
+  "scenarios": [
+    {
+      "scenario_id": "SYN-001-CROSS-TEAM-FRICTION",
+      "context": "Synthetic cross-functional dispute between delivery/engineering and commercial/client-facing roles.",
+      "sample_exchanges": [
+        {
+          "speaker": "Side_A",
+          "role": "SIDE_A",
+          "text": "We promised integration by month-end; saying it cannot be done hurts our client standing."
+        },
+        {
+          "speaker": "Side_B",
+          "role": "SIDE_B",
+          "text": "Rushing unvetted changes right now risks breaking production stability for everyone."
+        },
+        {
+          "speaker": "Facilitator",
+          "role": "MEDIATOR_OR_FACILITATOR",
+          "text": "I hear client reliability on one side and system stability on the other—both aim to protect the business. What minimum criteria would make a phased rollout safe?"
+        }
+      ],
+      "expected_analysis": {
+        "draft_version": "draft0structure",
+        "session_id": "SYN-001-CROSS-TEAM-FRICTION",
+        "analysis_mode": "ex_post_review",
+        "metrics": {
+          "airtime_share_by_role": {
+            "SIDE_A": 0.4,
+            "SIDE_B": 0.4,
+            "MEDIATOR_OR_FACILITATOR": 0.2
+          },
+          "consistency_score": 0.88,
+          "tension_level": 0.65,
+          "smart_closure_status": "PARTIAL"
+        },
+        "flags": [
+          {
+            "code": "UNVERIFIED_INTERPRETATION",
+            "severity": "INFO",
+            "detail": "Check that reframed interests stay faithful to both sides without assuming hidden motives."
+          }
+        ],
+        "recommendations": [
+          {
+            "target_role": "MEDIATOR_OR_FACILITATOR",
+            "action_type": "CLARIFY_COMMITMENTS",
+            "suggested_prompt_or_step": "Define concrete scope boundaries, owner, and deadline before closing."
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "SYN-002-NEUTRALITY-AND-DOMINANCE",
+      "context": "Synthetic session where senior/dominant framing skews facilitation neutrality.",
+      "sample_exchanges": [
+        {
+          "speaker": "Leader",
+          "role": "SIDE_A",
+          "text": "Costs must drop immediately; just handle the rollout and don't debate the numbers."
+        },
+        {
+          "speaker": "Stakeholder",
+          "role": "SIDE_B",
+          "text": "Moving that fast without checking handoffs could create costly rework."
+        },
+        {
+          "speaker": "Facilitator",
+          "role": "MEDIATOR_OR_FACILITATOR",
+          "text": "The leader is right about cost pressure—maybe you should just focus on how to announce it smoothly?"
+        }
+      ],
+      "expected_analysis": {
+        "draft_version": "draft0structure",
+        "session_id": "SYN-002-NEUTRALITY-AND-DOMINANCE",
+        "analysis_mode": "ex_post_review",
+        "metrics": {
+          "airtime_share_by_role": {
+            "SIDE_A": 0.55,
+            "SIDE_B": 0.2,
+            "MEDIATOR_OR_FACILITATOR": 0.25
+          },
+          "consistency_score": 0.18,
+          "tension_level": 0.72,
+          "smart_closure_status": "MISSING_SPECIFICS"
+        },
+        "flags": [
+          {
+            "code": "NEUTRALITY_RISK",
+            "severity": "ALERT",
+            "detail": "Facilitator endorsed one side's position instead of holding a neutral framing."
+          },
+          {
+            "code": "LEADING_QUESTION",
+            "severity": "WARN",
+            "detail": "Question nudges toward a single preferred action rather than exploring options."
+          }
+        ],
+        "recommendations": [
+          {
+            "target_role": "MEDIATOR_OR_FACILITATOR",
+            "action_type": "REFRAME_TO_NEEDS",
+            "suggested_prompt_or_step": "State both concerns neutrally (cost discipline vs. execution/handoff risk) and ask how both can be addressed."
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "SYN-003-APPARENT-CONSENSUS",
+      "context": "Synthetic wrap-up sounding agreeable but lacking concrete owners and dates.",
+      "sample_exchanges": [
+        {
+          "speaker": "Side_A",
+          "role": "SIDE_A",
+          "text": "Sure, we can push items to the queue earlier."
+        },
+        {
+          "speaker": "Side_B",
+          "role": "SIDE_B",
+          "text": "And we'll try to get things out faster once workloads allow."
+        },
+        {
+          "speaker": "Facilitator",
+          "role": "MEDIATOR_OR_FACILITATOR",
+          "text": "Great, glad we're aligned—let's pick this up next week."
+        }
+      ],
+      "expected_analysis": {
+        "draft_version": "draft0structure",
+        "session_id": "SYN-003-APPARENT-CONSENSUS",
+        "analysis_mode": "ex_post_review",
+        "metrics": {
+          "airtime_share_by_role": {
+            "SIDE_A": 0.35,
+            "SIDE_B": 0.35,
+            "MEDIATOR_OR_FACILITATOR": 0.3
+          },
+          "consistency_score": 0.32,
+          "tension_level": 0.25,
+          "smart_closure_status": "MISSING_SPECIFICS"
+        },
+        "flags": [
+          {
+            "code": "VAGUE_CLOSURE",
+            "severity": "WARN",
+            "detail": "Terms like 'earlier', 'faster', and 'next week' lack specific owners, deliverables, and timestamps."
+          }
+        ],
+        "recommendations": [
+          {
+            "target_role": "ALL_PARTICIPANTS",
+            "action_type": "CLARIFY_COMMITMENTS",
+            "suggested_prompt_or_step": "Specify who delivers what, by what exact date/time, and what counts as done."
+          }
+        ]
+      }
+    }
+  ]
+}
